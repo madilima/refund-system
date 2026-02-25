@@ -1,6 +1,22 @@
 import { useState } from "react"
+import { z, ZodError } from "zod"
+import { AxiosError } from "axios"
+import { useNavigate } from "react-router"
+
+import { api } from "../services/api"
+
 import { Input } from "../components/input"
 import { Button } from "../components/Button"
+
+const signUpSchema = z.object({
+    name: z.string().trim().min(1, {message: "Informe o nome"}),
+    email: z.string().email({message: "E-mail inválido"}),
+    password: z.string().min(6, {message: "Senha deve ter pelo menos 6 digítos"}),
+    passwordConfirm: z.string({message: "Comfirme a senha"})
+}).refine((data) => data.password === data.passwordConfirm, {
+    message: "As senhas não são iguais",
+    path: ["passwordConfirm"]
+})
 
 export function SignUp() {
     const [nome, setName ] = useState("")
@@ -9,10 +25,42 @@ export function SignUp() {
     const [passwordConfirm, setPasswordConfirm] = useState("")
     const [isLoading, setIsLoading] = useState(false)
 
-    function onSubmit(e: React.FormEvent) {
+    const navigate = useNavigate()
+
+   async function onSubmit(e: React.FormEvent) {
         e.preventDefault()
-        alert("Enviado")
+        
+
+    try {
+        setIsLoading(true)
+
+        const data = signUpSchema.parse({
+            nome,
+            email,
+            password,
+            passwordConfirm
+        })
+
+        await api.post("/users", data)
+
+        if(confirm("Cadastrado com sucesso")){
+            navigate("/")
+        }
+
+    } catch (error) {
+        if(error instanceof ZodError) {
+            return alert(error.issues[0].message)
+        }
+
+        if(error instanceof AxiosError){
+            return alert(error.response?.data.message)
+        }
+
+        alert("Não foi possivekl cadastrar")
+    } finally{
+        setIsLoading(false)
     }
+}
 
 
     return (

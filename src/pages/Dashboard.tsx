@@ -8,6 +8,7 @@ import searchSvg from "../assets/search.svg"
 import { CATEGORIES } from "../utils/categories"
 import { formatCurrency } from "../utils/formatCurrency"
 
+
 const REFUND_EXAPLE = {
     id: "123",
     name: "Eduarda",
