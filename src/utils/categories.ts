@@ -10,7 +10,7 @@ export const CATEGORIES = {
         name: 'Alimentação',
         icon: foodSvg
     },
-    athers: {
+    others: {
         name: 'Outros',
         icon: othersSvg
     },
@@ -22,7 +22,7 @@ export const CATEGORIES = {
         name: 'Transporte',
         icon: transportSvg
     },
-    accomodation: {
+    accommodation: {
         name: 'Hospedagem',
         icon: accomodationSvg
     }

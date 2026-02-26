@@ -18,6 +18,8 @@ This project was developed using the following technologies:
 - React
 - Tailwind CSS
 
+- Also used Zod and Axios for error responses 
+
 ## Project
 
 Web application for requesting refunds.
@@ -26,3 +28,4 @@ The application contains:
 - Two profiles: 
 - the user => who requests refunds
    admin => who manages these requests. The user can also submit requests with supporting documents.
+- Capable of making requests and receiving responses.
