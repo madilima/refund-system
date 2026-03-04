@@ -46,6 +46,7 @@ export function AuthProvider({children}: {children: ReactNode}) {
                 user: JSON.parse(user)
             })
         }
+        setIsLoading(false)
     }
 
     useEffect(() => {
